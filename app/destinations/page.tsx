@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { DestinationsExplorer } from "@/features/destinations/components/DestinationsExplorer";
+import { DestinationSuggestions } from "@/features/destinations/components/DestinationSuggestions";
 
 export default function DestinationsPage() {
   return (
@@ -30,6 +31,7 @@ export default function DestinationsPage() {
         </div>
 
         <DestinationsExplorer />
+<DestinationSuggestions />
       </div>
     </main>
   );

@@ -1,10 +1,13 @@
 export type Destination = {
-  id: number;
+  id: string;
   name: string;
   country: string;
-  image: string;
-  stays: number;
-  tag: string;
   latitude: number;
   longitude: number;
+  population?: number;
+  timezone?: string;
+};
+
+export type DestinationSearchResponse = {
+  destination: Destination;
 };

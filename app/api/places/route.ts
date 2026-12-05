@@ -1,3 +1,4 @@
+
 import { NextRequest, NextResponse } from "next/server";
 import {
   getCityByName,
@@ -5,18 +6,26 @@ import {
 } from "@/features/places/services/openTripMap.service";
 
 export async function GET(request: NextRequest) {
-  const name = request.nextUrl.searchParams.get("name")?.trim();
+  const searchParams = request.nextUrl.searchParams;
 
-  if (!name || name.length > 100) {
+  const name = searchParams.get("name")?.trim();
+  const country = searchParams.get("country")?.trim().toUpperCase();
+
+  if (
+    !name ||
+    name.length > 100 ||
+    (country && !/^[A-Z]{2}$/.test(country))
+  ) {
     return NextResponse.json(
-      { error: "A valid place name is required." },
+      { error: "A valid city name and country code are required." },
       { status: 400 }
     );
   }
 
   try {
-    const place = await getCityByName(name);
-    return NextResponse.json(place);
+    const destination = await getCityByName(name, country || undefined);
+
+    return NextResponse.json(destination);
   } catch (error) {
     if (error instanceof OpenTripMapError) {
       return NextResponse.json(

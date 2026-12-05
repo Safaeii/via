@@ -167,4 +167,3 @@ export default async function DestinationWeather({
     );
   }
 }
-لهف
