@@ -9,7 +9,7 @@ import {
   CloudLightning,
   Droplets,
   Wind,
-  Thermometer,
+  Gauge,
 } from "lucide-react";
 
 import { getDestinationWeather } from "../services/weatherService";
@@ -32,7 +32,7 @@ function getWeatherInfo(code: number) {
     return { label: "مه‌آلود", icon: CloudFog };
   }
 
-  if ([51, 53, 55, 61, 63, 65].includes(code)) {
+  if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) {
     return { label: "بارانی", icon: CloudRain };
   }
 
@@ -47,6 +47,13 @@ function getWeatherInfo(code: number) {
   return { label: "وضعیت نامشخص", icon: Cloud };
 }
 
+function formatDay(date: string) {
+  return new Intl.DateTimeFormat("fa-IR", {
+    weekday: "long",
+    timeZone: "UTC",
+  }).format(new Date(`${date}T12:00:00Z`));
+}
+
 export default async function DestinationWeather({
   latitude,
   longitude,
@@ -58,109 +65,148 @@ export default async function DestinationWeather({
     const WeatherIcon = weatherInfo.icon;
 
     return (
-      <section
-        className="mt-10 rounded-3xl border border-sky-200/70 bg-sky-100/60 p-6 shadow-sm backdrop-blur-md md:p-8"
-      >
-        {/* عنوان */}
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-slate-900 md:text-2xl">
-            آب‌وهوای مقصد
-          </h2>
+      <section className="mt-12 overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-100 via-gray-100 to-slate-200 text-slate-800 shadow-lg">
 
-          <span className="rounded-full bg-white/70 px-4 py-1.5 text-sm text-sky-700">
-            وضعیت فعلی
-          </span>
-        </div>
+        {/* عنوان و دمای فعلی */}
+        <div className="flex flex-wrap items-center justify-between gap-6 p-6 md:p-8">
+          <div>
+            <span className="text-sm font-bold text-sky-600">
+              VIA WEATHER
+            </span>
 
-        {/* دما و وضعیت هوا */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4 sm:justify-start">
-          <WeatherIcon
-            size={48}
-            strokeWidth={1.5}
-            className="text-sky-600"
-          />
+            <h2 className="mt-2 text-2xl font-bold text-slate-900 md:text-3xl">
+              آب‌وهوای مقصد
+            </h2>
 
-          <span className="text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
-            {Math.round(weather.temperature)}°C
-          </span>
+            <p className="mt-2 text-sm text-slate-500">
+              وضعیت فعلی و پیش‌بینی روزهای آینده
+            </p>
+          </div>
 
-          <span className="text-base text-slate-600">
-            {weatherInfo.label}
-          </span>
+          <div className="flex items-center gap-4">
+            <WeatherIcon
+              size={64}
+              strokeWidth={1.5}
+              className="text-amber-500"
+            />
+
+            <div>
+              <p className="text-5xl font-bold tracking-tight text-slate-900">
+                {Math.round(weather.temperature)}°
+                <span className="text-2xl">C</span>
+              </p>
+
+              <p className="mt-2 text-sm text-slate-600">
+                {weatherInfo.label}
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* اطلاعات تکمیلی */}
-        <div className="mt-8 border-t border-sky-200/80 pt-6">
-          <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-3 border-y border-slate-200 bg-white/40 px-4 py-6 md:px-8">
 
-            {/* رطوبت */}
-            <div className="flex flex-col items-center gap-2">
-              <Droplets
-                size={25}
-                strokeWidth={1.7}
-                className="text-sky-600"
-              />
+          <div className="flex flex-col items-center gap-2">
+            <Wind className="text-sky-600" size={25} />
 
-              <span className="text-lg font-bold text-slate-900">
-                {weather.humidity}٪
-              </span>
+            <span className="text-lg font-semibold text-slate-900">
+              {Math.round(weather.windSpeed)}
+            </span>
 
-              <span className="text-xs text-slate-500 sm:text-sm">
-                رطوبت
-              </span>
-            </div>
+            <span className="text-xs text-slate-500">
+              سرعت باد (km/h)
+            </span>
+          </div>
 
-            {/* سرعت باد */}
-            <div className="flex flex-col items-center gap-2">
-              <Wind
-                size={25}
-                strokeWidth={1.7}
-                className="text-sky-600"
-              />
+          <div className="flex flex-col items-center gap-2">
+            <Droplets className="text-sky-600" size={25} />
 
-              <span className="text-lg font-bold text-slate-900">
-                {weather.windSpeed} km/h
-              </span>
+            <span className="text-lg font-semibold text-slate-900">
+              {Math.round(weather.humidity)}٪
+            </span>
 
-              <span className="text-xs text-slate-500 sm:text-sm">
-                سرعت باد
-              </span>
-            </div>
+            <span className="text-xs text-slate-500">
+              رطوبت
+            </span>
+          </div>
 
-            {/* دما */}
-            <div className="flex flex-col items-center gap-2">
-              <Thermometer
-                size={25}
-                strokeWidth={1.7}
-                className="text-sky-600"
-              />
+          <div className="flex flex-col items-center gap-2">
+            <Gauge className="text-sky-600" size={25} />
 
-              <span className="text-lg font-bold text-slate-900">
-                {Math.round(weather.temperature)}°C
-              </span>
+            <span className="text-lg font-semibold text-slate-900">
+              {Math.round(weather.pressure)}
+            </span>
 
-              <span className="text-xs text-slate-500 sm:text-sm">
-                دمای فعلی
-              </span>
-            </div>
+            <span className="text-xs text-slate-500">
+              فشار هوا (hPa)
+            </span>
+          </div>
+        </div>
 
+        {/* پیش‌بینی پنج روز آینده */}
+        <div className="p-6 md:p-8">
+          <h3 className="mb-6 text-lg font-bold text-slate-900">
+            پیش‌بینی آب‌وهوا
+            <span className="mr-2 text-sm font-normal text-slate-500">
+              پنج روز آینده
+            </span>
+          </h3>
+
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
+            {weather.forecast.map((day) => {
+              const info = getWeatherInfo(day.weatherCode);
+              const DayIcon = info.icon;
+
+              return (
+                <div
+                  key={day.date}
+                  className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-white/70 p-4 transition duration-300 hover:-translate-y-1 hover:bg-white"
+                >
+                  <span className="text-sm font-medium text-slate-700">
+                    {formatDay(day.date)}
+                  </span>
+
+                  <DayIcon
+                    size={34}
+                    strokeWidth={1.5}
+                    className="text-amber-500"
+                  />
+
+                  <span className="text-xs text-slate-500">
+                    {info.label}
+                  </span>
+
+                  <div className="flex items-center gap-3">
+                    <span className="font-bold text-slate-900">
+                      {Math.round(day.maxTemperature)}°
+                    </span>
+
+                    <span className="text-sm text-slate-500">
+                      {Math.round(day.minTemperature)}°
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
         {/* منبع اطلاعات */}
-        <p className="mt-6 text-center text-xs text-slate-500">
-          اطلاعات آب‌وهوا از Open-Meteo
-        </p>
+        <div className="border-t border-slate-200 px-6 py-4 text-center">
+          <p className="text-xs text-slate-500">
+            اطلاعات آب‌وهوا از Open-Meteo دریافت می‌شود.
+          </p>
+        </div>
       </section>
     );
   } catch {
     return (
-      <section className="mt-10 rounded-3xl border border-sky-200/70 bg-sky-100/60 p-6">
+      <section className="mt-12 rounded-3xl border border-slate-200 bg-slate-100 p-8 text-slate-800">
         <h2 className="text-xl font-bold text-slate-900">
           آب‌وهوای مقصد
         </h2>
 
-        <p className="mt-3 text-sm text-slate-600">
+        <p className="mt-3 text-sm text-slate-500">
           در حال حاضر دریافت اطلاعات آب‌وهوا امکان‌پذیر نیست.
         </p>
       </section>

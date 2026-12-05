@@ -1,0 +1,155 @@
+
+import {
+  Star,
+  UserRound,
+  MessageCircle,
+  Send,
+} from "lucide-react";
+
+type Props = {
+  destinationName: string;
+};
+
+const reviews = [
+  {
+    id: 1,
+    name: "سارا محمدی",
+    rating: 5,
+    date: "۲ روز پیش",
+    text: "تجربه فوق‌العاده‌ای از سفر به این شهر داشتم. جاذبه‌های گردشگری و فضای شهر واقعاً دیدنی بود.",
+  },
+  {
+    id: 2,
+    name: "علی رضایی",
+    rating: 4,
+    date: "۵ روز پیش",
+    text: "شهر زیبایی بود و مکان‌های زیادی برای بازدید داشت. قطعاً ارزش سفر کردن داره.",
+  },
+  {
+    id: 3,
+    name: "نگار احمدی",
+    rating: 5,
+    date: "یک هفته پیش",
+    text: "یکی از بهترین تجربه‌های سفرم بود. پیشنهاد می‌کنم حتماً از این شهر دیدن کنید.",
+  },
+];
+
+export default function DestinationReviews({
+  destinationName,
+}: Props) {
+  return (
+    <section className="mt-12 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+
+      {/* عنوان */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <MessageCircle className="text-sky-600" size={24} />
+
+            <h2 className="text-2xl font-bold text-slate-900">
+              نظرات مسافران
+            </h2>
+          </div>
+
+          <p className="mt-2 text-sm text-slate-500">
+            تجربه مسافران از سفر به {destinationName}
+          </p>
+        </div>
+
+        <div className="rounded-2xl bg-slate-50 px-5 py-3 text-center">
+          <div className="flex items-center justify-center gap-1">
+            <Star size={20} className="fill-amber-400 text-amber-400" />
+
+            <span className="text-2xl font-bold text-slate-900">
+              ۴.۸
+            </span>
+          </div>
+
+          <p className="mt-1 text-xs text-slate-500">
+            امتیاز نمونه
+          </p>
+        </div>
+      </div>
+
+      {/* لیست نظرات */}
+      <div className="mt-8 space-y-4">
+        {reviews.map((review) => (
+          <article
+            key={review.id}
+            className="rounded-2xl border border-slate-100 bg-slate-50/70 p-5 transition hover:bg-slate-50"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3">
+
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-sky-100 text-sky-700">
+                  <UserRound size={22} />
+                </div>
+
+                <div>
+                  <h3 className="font-semibold text-slate-900">
+                    {review.name}
+                  </h3>
+
+                  <p className="mt-1 text-xs text-slate-400">
+                    {review.date}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1">
+                {Array.from({ length: 5 }, (_, index) => (
+                  <Star
+                    key={index}
+                    size={16}
+                    className={
+                      index < review.rating
+                        ? "fill-amber-400 text-amber-400"
+                        : "text-slate-300"
+                    }
+                  />
+                ))}
+              </div>
+            </div>
+
+            <p className="mt-4 text-sm leading-7 text-slate-600">
+              {review.text}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      {/* فرم نمایشی */}
+      <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+        <h3 className="text-lg font-bold text-slate-900">
+          تجربه خودت رو به اشتراک بذار
+        </h3>
+
+        <p className="mt-2 text-sm text-slate-500">
+          به‌زودی می‌تونی نظر و امتیازت رو برای این مقصد ثبت کنی.
+        </p>
+
+        <div className="mt-5">
+          <label className="mb-2 block text-sm font-medium text-slate-700">
+            نظر شما
+          </label>
+
+          <textarea
+            disabled
+            rows={4}
+            placeholder="تجربه سفرت رو بنویس..."
+            className="w-full resize-none rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700 outline-none placeholder:text-slate-400 disabled:cursor-not-allowed"
+          />
+        </div>
+
+        <button
+          type="button"
+          disabled
+          className="mt-4 flex cursor-not-allowed items-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white opacity-60"
+        >
+          <Send size={17} />
+          ثبت نظر (به‌زودی)
+        </button>
+      </div>
+    </section>
+  );
+}

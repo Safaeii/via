@@ -15,7 +15,7 @@ import {
 import { getCityImage } from "@/features/places/services/commonsImage.service";
 import DestinationWeather from "@/features/destinations/components/DestinationWeather";
 import DestinationMapLoader from "@/features/places/components/DestinationMapLoader";
-
+import DestinationReviews from "@/features/destinations/components/DestinationReviews";
 type Props = {
   params: Promise<{ id: string }>;
 };
@@ -160,6 +160,9 @@ export default async function DestinationPage({ params }: Props) {
         <DestinationMapLoader
   latitude={destination.latitude}
   longitude={destination.longitude}
+  destinationName={destination.name}
+/>
+<DestinationReviews
   destinationName={destination.name}
 />
       </section>
