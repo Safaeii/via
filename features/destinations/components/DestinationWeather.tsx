@@ -65,20 +65,20 @@ export default async function DestinationWeather({
     const WeatherIcon = weatherInfo.icon;
 
     return (
-      <section className="mt-12 overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-100 via-gray-100 to-slate-200 text-slate-800 shadow-lg">
+      <section className="mt-12 overflow-hidden rounded-3xl border border-[#D8BD83]/30 bg-gradient-to-br from-[#344B67] via-[#2D425C] to-[#263A53] text-[#F4EFE5] shadow-xl shadow-[#1E3045]/10">
 
         {/* عنوان و دمای فعلی */}
         <div className="flex flex-wrap items-center justify-between gap-6 p-6 md:p-8">
           <div>
-            <span className="text-sm font-bold text-sky-600">
+            <span className="text-sm font-bold tracking-[0.2em] text-[#D8BD83]">
               VIA WEATHER
             </span>
 
-            <h2 className="mt-2 text-2xl font-bold text-slate-900 md:text-3xl">
+            <h2 className="mt-3 text-2xl font-bold text-[#F4EFE5] md:text-3xl">
               آب‌وهوای مقصد
             </h2>
 
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-[#D5DCE5]">
               وضعیت فعلی و پیش‌بینی روزهای آینده
             </p>
           </div>
@@ -87,16 +87,16 @@ export default async function DestinationWeather({
             <WeatherIcon
               size={64}
               strokeWidth={1.5}
-              className="text-amber-500"
+              className="text-[#D8BD83]"
             />
 
             <div>
-              <p className="text-5xl font-bold tracking-tight text-slate-900">
+              <p className="text-5xl font-bold tracking-tight text-[#F4EFE5]">
                 {Math.round(weather.temperature)}°
                 <span className="text-2xl">C</span>
               </p>
 
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm text-[#D5DCE5]">
                 {weatherInfo.label}
               </p>
             </div>
@@ -104,40 +104,40 @@ export default async function DestinationWeather({
         </div>
 
         {/* اطلاعات تکمیلی */}
-        <div className="grid grid-cols-3 gap-3 border-y border-slate-200 bg-white/40 px-4 py-6 md:px-8">
+        <div className="grid grid-cols-3 gap-3 border-y border-[#D8BD83]/20 bg-[#20334A]/35 px-4 py-6 md:px-8">
 
           <div className="flex flex-col items-center gap-2">
-            <Wind className="text-sky-600" size={25} />
+            <Wind className="text-[#D8BD83]" size={25} />
 
-            <span className="text-lg font-semibold text-slate-900">
+            <span className="text-lg font-semibold text-[#F4EFE5]">
               {Math.round(weather.windSpeed)}
             </span>
 
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-[#D5DCE5]">
               سرعت باد (km/h)
             </span>
           </div>
 
           <div className="flex flex-col items-center gap-2">
-            <Droplets className="text-sky-600" size={25} />
+            <Droplets className="text-[#D8BD83]" size={25} />
 
-            <span className="text-lg font-semibold text-slate-900">
+            <span className="text-lg font-semibold text-[#F4EFE5]">
               {Math.round(weather.humidity)}٪
             </span>
 
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-[#D5DCE5]">
               رطوبت
             </span>
           </div>
 
           <div className="flex flex-col items-center gap-2">
-            <Gauge className="text-sky-600" size={25} />
+            <Gauge className="text-[#D8BD83]" size={25} />
 
-            <span className="text-lg font-semibold text-slate-900">
+            <span className="text-lg font-semibold text-[#F4EFE5]">
               {Math.round(weather.pressure)}
             </span>
 
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-[#D5DCE5]">
               فشار هوا (hPa)
             </span>
           </div>
@@ -145,9 +145,9 @@ export default async function DestinationWeather({
 
         {/* پیش‌بینی پنج روز آینده */}
         <div className="p-6 md:p-8">
-          <h3 className="mb-6 text-lg font-bold text-slate-900">
+          <h3 className="mb-6 text-lg font-bold text-[#F4EFE5]">
             پیش‌بینی آب‌وهوا
-            <span className="mr-2 text-sm font-normal text-slate-500">
+            <span className="mr-2 text-sm font-normal text-[#D5DCE5]">
               پنج روز آینده
             </span>
           </h3>
@@ -160,28 +160,28 @@ export default async function DestinationWeather({
               return (
                 <div
                   key={day.date}
-                  className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-white/70 p-4 transition duration-300 hover:-translate-y-1 hover:bg-white"
+                  className="flex flex-col items-center gap-3 rounded-2xl border border-[#D8BD83]/20 bg-[#F4EFE5]/[0.07] p-4 transition duration-300 hover:-translate-y-1 hover:border-[#D8BD83]/50 hover:bg-[#F4EFE5]/[0.12]"
                 >
-                  <span className="text-sm font-medium text-slate-700">
+                  <span className="text-sm font-medium text-[#F4EFE5]">
                     {formatDay(day.date)}
                   </span>
 
                   <DayIcon
                     size={34}
                     strokeWidth={1.5}
-                    className="text-amber-500"
+                    className="text-[#D8BD83]"
                   />
 
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-[#D5DCE5]">
                     {info.label}
                   </span>
 
                   <div className="flex items-center gap-3">
-                    <span className="font-bold text-slate-900">
+                    <span className="font-bold text-[#F4EFE5]">
                       {Math.round(day.maxTemperature)}°
                     </span>
 
-                    <span className="text-sm text-slate-500">
+                    <span className="text-sm text-[#C2CCD8]">
                       {Math.round(day.minTemperature)}°
                     </span>
                   </div>
@@ -192,8 +192,8 @@ export default async function DestinationWeather({
         </div>
 
         {/* منبع اطلاعات */}
-        <div className="border-t border-slate-200 px-6 py-4 text-center">
-          <p className="text-xs text-slate-500">
+        <div className="border-t border-[#D8BD83]/20 px-6 py-4 text-center">
+          <p className="text-xs text-[#C2CCD8]">
             اطلاعات آب‌وهوا از Open-Meteo دریافت می‌شود.
           </p>
         </div>
@@ -201,12 +201,12 @@ export default async function DestinationWeather({
     );
   } catch {
     return (
-      <section className="mt-12 rounded-3xl border border-slate-200 bg-slate-100 p-8 text-slate-800">
-        <h2 className="text-xl font-bold text-slate-900">
+      <section className="mt-12 rounded-3xl border border-[#D8BD83]/30 bg-[#344B67] p-8 text-[#F4EFE5]">
+        <h2 className="text-xl font-bold text-[#F4EFE5]">
           آب‌وهوای مقصد
         </h2>
 
-        <p className="mt-3 text-sm text-slate-500">
+        <p className="mt-3 text-sm text-[#D5DCE5]">
           در حال حاضر دریافت اطلاعات آب‌وهوا امکان‌پذیر نیست.
         </p>
       </section>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -29,11 +30,16 @@ export default function CloudBackground() {
           minHeight: 200,
           minWidth: 200,
 
-          // رنگ‌های هماهنگ با Via
-          backgroundColor: 0x0e7490, // فیروزه‌ای تیره
-          skyColor: 0x87ceeb, // آبی آسمانی
+          // رنگ‌بندی لوکس Via
+          backgroundColor: 0x263a53,
+          skyColor: 0x526984,
+          cloudColor: 0xd8bd83,
+          cloudShadowColor: 0x344b67,
+          sunColor: 0xe5d1a5,
+          sunGlareColor: 0xd8bd83,
+          sunlightColor: 0xf4efe5,
 
-          // سرعت حرکت ابرها
+          // حرکت آرام ابرها
           speed: 0.3,
         });
       } catch (error) {

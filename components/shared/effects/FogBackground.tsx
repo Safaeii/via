@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -19,17 +20,22 @@ export default function FogBackground() {
         effect = FOG({
           el: backgroundRef.current,
           THREE,
+
           mouseControls: true,
           touchControls: true,
           gyroControls: false,
+
           minHeight: 200,
           minWidth: 200,
-          highlightColor: 0x93c5a0,
-          midtoneColor: 0x4b8b82,
-          lowlightColor: 0x234b52,
-          baseColor: 0xdceee5,
+
+          // رنگ‌بندی لوکس Via
+          highlightColor: 0xd8bd83,
+          midtoneColor: 0x526984,
+          lowlightColor: 0x263a53,
+          baseColor: 0x344b67,
+
           blurFactor: 0.6,
-          speed: 0.8,
+          speed: 0.7,
           zoom: 1,
         });
       } catch (error) {

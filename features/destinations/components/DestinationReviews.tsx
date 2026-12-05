@@ -38,34 +38,40 @@ export default function DestinationReviews({
   destinationName,
 }: Props) {
   return (
-    <section className="mt-12 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+    <section className="mt-12 rounded-3xl border border-[#D8BD83]/30 bg-gradient-to-br from-[#344B67] via-[#2D425C] to-[#263A53] p-6 text-[#F4EFE5] shadow-xl shadow-[#1E3045]/10 md:p-8">
 
       {/* عنوان */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <MessageCircle className="text-sky-600" size={24} />
+            <MessageCircle
+              className="text-[#D8BD83]"
+              size={24}
+            />
 
-            <h2 className="text-2xl font-bold text-slate-900">
+            <h2 className="text-2xl font-bold text-[#F4EFE5]">
               نظرات مسافران
             </h2>
           </div>
 
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-[#D5DCE5]">
             تجربه مسافران از سفر به {destinationName}
           </p>
         </div>
 
-        <div className="rounded-2xl bg-slate-50 px-5 py-3 text-center">
+        <div className="rounded-2xl border border-[#D8BD83]/30 bg-[#20334A]/50 px-5 py-3 text-center">
           <div className="flex items-center justify-center gap-1">
-            <Star size={20} className="fill-amber-400 text-amber-400" />
+            <Star
+              size={20}
+              className="fill-[#D8BD83] text-[#D8BD83]"
+            />
 
-            <span className="text-2xl font-bold text-slate-900">
+            <span className="text-2xl font-bold text-[#F4EFE5]">
               ۴.۸
             </span>
           </div>
 
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[#D5DCE5]">
             امتیاز نمونه
           </p>
         </div>
@@ -76,21 +82,21 @@ export default function DestinationReviews({
         {reviews.map((review) => (
           <article
             key={review.id}
-            className="rounded-2xl border border-slate-100 bg-slate-50/70 p-5 transition hover:bg-slate-50"
+            className="rounded-2xl border border-[#D8BD83]/20 bg-[#F4EFE5]/[0.07] p-5 transition duration-300 hover:-translate-y-0.5 hover:border-[#D8BD83]/45 hover:bg-[#F4EFE5]/[0.10]"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
 
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-sky-100 text-sky-700">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D8BD83]/30 bg-[#D8BD83]/15 text-[#E8D3A5]">
                   <UserRound size={22} />
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-slate-900">
+                  <h3 className="font-semibold text-[#F4EFE5]">
                     {review.name}
                   </h3>
 
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-[#BFCBD8]">
                     {review.date}
                   </p>
                 </div>
@@ -103,15 +109,15 @@ export default function DestinationReviews({
                     size={16}
                     className={
                       index < review.rating
-                        ? "fill-amber-400 text-amber-400"
-                        : "text-slate-300"
+                        ? "fill-[#D8BD83] text-[#D8BD83]"
+                        : "text-[#8190A2]"
                     }
                   />
                 ))}
               </div>
             </div>
 
-            <p className="mt-4 text-sm leading-7 text-slate-600">
+            <p className="mt-4 text-sm leading-7 text-[#E0E5EA]">
               {review.text}
             </p>
           </article>
@@ -119,17 +125,17 @@ export default function DestinationReviews({
       </div>
 
       {/* فرم نمایشی */}
-      <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5">
-        <h3 className="text-lg font-bold text-slate-900">
+      <div className="mt-8 rounded-2xl border border-[#D8BD83]/25 bg-[#20334A]/45 p-5">
+        <h3 className="text-lg font-bold text-[#F4EFE5]">
           تجربه خودت رو به اشتراک بذار
         </h3>
 
-        <p className="mt-2 text-sm text-slate-500">
+        <p className="mt-2 text-sm text-[#C2CCD8]">
           به‌زودی می‌تونی نظر و امتیازت رو برای این مقصد ثبت کنی.
         </p>
 
         <div className="mt-5">
-          <label className="mb-2 block text-sm font-medium text-slate-700">
+          <label className="mb-2 block text-sm font-medium text-[#E8DCC2]">
             نظر شما
           </label>
 
@@ -137,14 +143,14 @@ export default function DestinationReviews({
             disabled
             rows={4}
             placeholder="تجربه سفرت رو بنویس..."
-            className="w-full resize-none rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700 outline-none placeholder:text-slate-400 disabled:cursor-not-allowed"
+            className="w-full resize-none rounded-xl border border-[#D8BD83]/20 bg-[#263A53] p-4 text-sm text-[#F4EFE5] outline-none placeholder:text-[#AAB6C5] disabled:cursor-not-allowed"
           />
         </div>
 
         <button
           type="button"
           disabled
-          className="mt-4 flex cursor-not-allowed items-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white opacity-60"
+          className="mt-4 flex cursor-not-allowed items-center gap-2 rounded-xl bg-[#D8BD83] px-5 py-3 text-sm font-semibold text-[#263A53] opacity-60"
         >
           <Send size={17} />
           ثبت نظر (به‌زودی)

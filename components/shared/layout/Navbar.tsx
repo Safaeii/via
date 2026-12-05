@@ -17,7 +17,9 @@ export function Navbar() {
 
     handleScroll();
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -35,11 +37,12 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
         scrolled || menuOpen
-          ? "border-white/10 bg-gradient-to-l from-background/95 via-background/90 to-accent/15 shadow-md shadow-black/5 backdrop-blur-xl"
+          ? "border-[#D8BD83]/20 bg-[#263A53]/95 shadow-lg shadow-black/10 backdrop-blur-xl"
           : "border-transparent bg-transparent"
       }`}
     >
       <nav className="relative mx-auto flex max-w-7xl items-center justify-between px-6">
+
         {/* لوگو */}
         <Link
           href="/"
@@ -63,7 +66,7 @@ export function Navbar() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="text-sm font-medium text-slate-700 transition-colors duration-200 hover:text-teal-600"
+                className="relative text-sm font-medium text-[#F4EFE5]/90 transition-colors duration-200 hover:text-[#D8BD83]"
               >
                 {link.title}
               </Link>
@@ -75,19 +78,19 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             href="/login"
-            className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-md shadow-black/5 transition-all duration-200 hover:scale-105 hover:bg-teal-50"
+            className="rounded-full border border-[#D8BD83]/60 bg-[#D8BD83] px-5 py-2.5 text-sm font-semibold text-[#263A53] shadow-md shadow-black/10 transition-all duration-200 hover:scale-105 hover:bg-[#E5D1A5]"
           >
             ورود
           </Link>
 
-          {/* دکمه همبرگری موبایل */}
+          {/* منوی موبایل */}
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? "بستن منو" : "باز کردن منو"}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            className="rounded-xl p-2 text-slate-800 transition hover:bg-white/60 md:hidden"
+            className="rounded-xl border border-[#D8BD83]/20 p-2 text-[#F4EFE5] transition hover:bg-[#D8BD83]/15 md:hidden"
           >
             {menuOpen ? <X size={25} /> : <Menu size={25} />}
           </button>
@@ -97,7 +100,7 @@ export function Navbar() {
       {/* منوی موبایل */}
       <div
         id="mobile-menu"
-        className={`absolute inset-x-0 top-full overflow-hidden border-b border-white/20 bg-white/95 shadow-lg backdrop-blur-xl transition-all duration-300 md:hidden ${
+        className={`absolute inset-x-0 top-full overflow-hidden border-b border-[#D8BD83]/20 bg-[#263A53]/[0.98] shadow-xl backdrop-blur-xl transition-all duration-300 md:hidden ${
           menuOpen
             ? "max-h-80 opacity-100"
             : "pointer-events-none max-h-0 opacity-0"
@@ -109,7 +112,7 @@ export function Navbar() {
               <Link
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="block rounded-xl px-4 py-3 text-right text-sm font-medium text-slate-700 transition hover:bg-teal-50 hover:text-teal-600"
+                className="block rounded-xl px-4 py-3 text-right text-sm font-medium text-[#F4EFE5]/90 transition hover:bg-[#D8BD83]/10 hover:text-[#D8BD83]"
               >
                 {link.title}
               </Link>
