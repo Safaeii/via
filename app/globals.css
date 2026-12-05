@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+:root {
+  --background: 210 100% 97%;
+  --foreground: 222 47% 11%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+
+  --primary: 217 95% 55%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 190 90% 92%;
+  --secondary-foreground: 195 90% 28%;
+
+  --muted: 210 35% 93%;
+  --muted-foreground: 220 12% 42%;
+
+  --accent: 180 85% 42%;
+  --accent-foreground: 222 47% 11%;
+
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 210 30% 87%;
+  --input: 210 30% 87%;
+  --ring: 217 95% 55%;
+
+  --radius: 0.75rem;
+}
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+body {
+  background:
+    radial-gradient(ellipse at 10% 10%, rgba(29, 111, 242, 0.20), transparent 40%),
+    radial-gradient(ellipse at 90% 30%, rgba(16, 199, 199, 0.22), transparent 40%),
+    radial-gradient(ellipse at 50% 90%, rgba(29, 111, 242, 0.14), transparent 45%),
+    #f0f8ff;
+
+  color: hsl(var(--foreground));
+  min-height: 100vh;
+}
+
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .animate-fade-up {
+    animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out both;
+  }
+  .animate-scale-in {
+    animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
