@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -68,15 +69,15 @@ export function SearchBar() {
   };
 
   const datePickerClass =
-    "w-full cursor-pointer border-0 bg-transparent text-sm font-medium text-foreground outline-none placeholder:text-foreground/70";
+    "w-full cursor-pointer border-0 bg-transparent text-sm font-medium text-gray-900 outline-none placeholder:text-gray-500";
 
   return (
     <div
       dir="rtl"
-      className="mt-10 w-full rounded-2xl border border-white/40 bg-white/95 p-3 shadow-2xl shadow-black/10 backdrop-blur"
+      className="mt-10 w-full rounded-2xl border border-gray-200 bg-white/10 p-3 text-gray-900 shadow-2xl shadow-black/10"
     >
       {/* فیلدهای جستجو */}
-      <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0 lg:divide-x-reverse">
+      <div className="grid grid-cols-1 divide-y divide-gray-200 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0 lg:divide-x-reverse">
 
         {/* مقصد */}
         <div className="flex min-w-0 items-center gap-3 px-4 py-3">
@@ -85,7 +86,7 @@ export function SearchBar() {
           <div className="min-w-0 flex-1">
             <label
               htmlFor="destination"
-              className="mb-1 block text-xs font-semibold text-muted-foreground"
+              className="mb-1 block text-xs font-semibold text-gray-700"
             >
               مقصد
             </label>
@@ -96,7 +97,7 @@ export function SearchBar() {
               value={destination}
               onChange={(event) => setDestination(event.target.value)}
               placeholder="نام شهر یا کشور"
-              className="w-full bg-transparent text-sm font-medium text-foreground outline-none placeholder:text-foreground/70"
+              className="w-full bg-transparent text-sm font-medium text-gray-900 outline-none placeholder:text-gray-500"
             />
           </div>
         </div>
@@ -106,7 +107,7 @@ export function SearchBar() {
           <CalendarDays className="h-5 w-5 shrink-0 text-accent" />
 
           <div className="min-w-0 flex-1">
-            <label className="mb-2 block text-xs font-semibold text-muted-foreground">
+            <label className="mb-2 block text-xs font-semibold text-gray-700">
               تاریخ ورود
             </label>
 
@@ -120,10 +121,7 @@ export function SearchBar() {
               calendar={calendar}
               locale={locale}
               format="YYYY/MM/DD"
-              minDate={new DateObject({
-                calendar,
-                locale,
-              })}
+              minDate={new DateObject({ calendar, locale })}
               calendarPosition="bottom-right"
               inputClass={datePickerClass}
               placeholder="انتخاب تاریخ ورود"
@@ -137,7 +135,7 @@ export function SearchBar() {
           <CalendarDays className="h-5 w-5 shrink-0 text-accent" />
 
           <div className="min-w-0 flex-1">
-            <label className="mb-2 block text-xs font-semibold text-muted-foreground">
+            <label className="mb-2 block text-xs font-semibold text-gray-700">
               تاریخ خروج
             </label>
 
@@ -153,10 +151,7 @@ export function SearchBar() {
               format="YYYY/MM/DD"
               minDate={
                 checkIn ||
-                new DateObject({
-                  calendar,
-                  locale,
-                })
+                new DateObject({ calendar, locale })
               }
               calendarPosition="bottom-right"
               inputClass={datePickerClass}
@@ -171,12 +166,12 @@ export function SearchBar() {
           <Users className="h-5 w-5 shrink-0 text-accent" />
 
           <div className="min-w-0 flex-1">
-            <p className="mb-2 text-xs font-semibold text-muted-foreground">
+            <p className="mb-2 text-xs font-semibold text-gray-700">
               مسافران
             </p>
 
             <div className="flex items-center justify-between gap-3">
-              <span className="text-sm font-medium text-foreground">
+              <span className="text-sm font-medium text-gray-900">
                 {guests.toLocaleString("fa-IR")} بزرگسال
               </span>
 
@@ -186,7 +181,7 @@ export function SearchBar() {
                   aria-label="کاهش تعداد مسافران"
                   disabled={guests <= 1}
                   onClick={() => setGuests((current) => current - 1)}
-                  className="flex h-7 w-7 items-center justify-center rounded-full border border-border transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-gray-300 text-gray-900 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Minus size={14} />
                 </button>
@@ -196,7 +191,7 @@ export function SearchBar() {
                   aria-label="افزایش تعداد مسافران"
                   disabled={guests >= 20}
                   onClick={() => setGuests((current) => current + 1)}
-                  className="flex h-7 w-7 items-center justify-center rounded-full border border-border transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-gray-300 text-gray-900 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Plus size={14} />
                 </button>
@@ -207,9 +202,9 @@ export function SearchBar() {
       </div>
 
       {/* پایین نوار جستجو */}
-      <div className="mt-3 flex flex-col gap-3 border-t border-border pt-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-3 flex flex-col gap-3 border-t border-gray-200 pt-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2 px-2">
-          <span className="text-xs text-muted-foreground">
+          <span className="text-xs text-gray-700">
             نوع تقویم:
           </span>
 
@@ -220,11 +215,9 @@ export function SearchBar() {
                 current === "persian" ? "gregorian" : "persian"
               );
             }}
-            className="rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition hover:bg-muted"
+            className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-semibold text-gray-900 transition hover:bg-gray-100"
           >
-            {calendarType === "persian"
-              ? "شمسی"
-              : "میلادی"}
+            {calendarType === "persian" ? "شمسی" : "میلادی"}
             {" · تغییر"}
           </button>
         </div>

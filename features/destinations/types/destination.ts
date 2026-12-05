@@ -5,4 +5,6 @@ export type Destination = {
   image: string;
   stays: number;
   tag: string;
+  latitude: number;
+  longitude: number;
 };

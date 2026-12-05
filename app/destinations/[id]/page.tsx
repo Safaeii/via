@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, MapPin, Hotel } from "lucide-react";
 import { destinations } from "@/features/destinations/data/destinations";
 import { toPersianDigits } from "@/shared/utils/format-number";
-
+import DestinationWeather from "@/features/destinations/components/DestinationWeather";
 type Props = {
   params: Promise<{ id: string }>;
 };
@@ -81,7 +81,10 @@ export default async function DestinationPage({ params }: Props) {
             </span>
           </div>
         </div>
-
+<DestinationWeather
+  latitude={destination.latitude}
+  longitude={destination.longitude}
+/>
       </section>
     </main>
   );

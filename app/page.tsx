@@ -11,7 +11,7 @@ export default function Home() {
     <main className="overflow-x-hidden">
       <section className="relative">
         <Hero />
-        <div className="relative z-20 mx-auto -mt-20 max-w-5xl px-6">
+        <div className="relative z-20 mx-auto -mt-40 max-w-5xl px-6">
           <SearchBar />
         </div>
       </section>
