@@ -2,6 +2,8 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+
 import {
   Search,
   MapPin,
@@ -22,18 +24,22 @@ import gregorian_en from "react-date-object/locales/gregorian_en";
 type CalendarType = "persian" | "gregorian";
 
 export function SearchBar() {
-  const [destination, setDestination] = useState<string>("");
+  const router = useRouter();
+
+  const [destination, setDestination] = useState("");
   const [checkIn, setCheckIn] = useState<DateObject | null>(null);
   const [checkOut, setCheckOut] = useState<DateObject | null>(null);
-  const [guests, setGuests] = useState<number>(2);
+  const [guests, setGuests] = useState(2);
   const [calendarType, setCalendarType] =
     useState<CalendarType>("persian");
+  const [error, setError] = useState("");
 
   const calendar = calendarType === "persian" ? persian : gregorian;
   const locale = calendarType === "persian" ? persian_fa : gregorian_en;
 
   const handleCheckInChange = (date: DateObject | null) => {
     setCheckIn(date);
+    setError("");
 
     if (
       date &&
@@ -45,27 +51,31 @@ export function SearchBar() {
   };
 
   const handleSearch = () => {
+    setError("");
+
     if (!destination.trim()) {
-      alert("لطفاً مقصد موردنظرت را وارد کن");
+      setError("لطفاً مقصد موردنظرت را وارد کن");
       return;
     }
 
     if (!checkIn || !checkOut) {
-      alert("لطفاً تاریخ ورود و خروج را انتخاب کن");
+      setError("لطفاً تاریخ ورود و خروج را انتخاب کن");
       return;
     }
 
     if (checkOut.toDate().getTime() <= checkIn.toDate().getTime()) {
-      alert("تاریخ خروج باید بعد از تاریخ ورود باشد");
+      setError("تاریخ خروج باید بعد از تاریخ ورود باشد");
       return;
     }
 
-    alert(
-      `مقصد: ${destination}\n` +
-        `تاریخ ورود: ${checkIn.format("YYYY/MM/DD")}\n` +
-        `تاریخ خروج: ${checkOut.format("YYYY/MM/DD")}\n` +
-        `تعداد مسافران: ${guests}`
-    );
+    const params = new URLSearchParams({
+      destination: destination.trim(),
+      checkIn: checkIn.toDate().toISOString().split("T")[0],
+      checkOut: checkOut.toDate().toISOString().split("T")[0],
+      guests: String(guests),
+    });
+
+    router.push(`/checkout?${params.toString()}`);
   };
 
   const datePickerClass =
@@ -74,7 +84,7 @@ export function SearchBar() {
   return (
     <div
       dir="rtl"
-      className="mt-10 w-full rounded-2xl border border-gray-200 bg-white/10 p-3 text-gray-900 shadow-2xl shadow-black/10"
+      className="mt-10 w-full rounded-2xl border border-gray-200 bg-white p-3 text-gray-900 shadow-2xl shadow-black/10"
     >
       {/* فیلدهای جستجو */}
       <div className="grid grid-cols-1 divide-y divide-gray-200 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0 lg:divide-x-reverse">
@@ -95,7 +105,10 @@ export function SearchBar() {
               id="destination"
               type="text"
               value={destination}
-              onChange={(event) => setDestination(event.target.value)}
+              onChange={(event) => {
+                setDestination(event.target.value);
+                setError("");
+              }}
               placeholder="نام شهر یا کشور"
               className="w-full bg-transparent text-sm font-medium text-gray-900 outline-none placeholder:text-gray-500"
             />
@@ -141,11 +154,12 @@ export function SearchBar() {
 
             <DatePicker
               value={checkOut}
-              onChange={(date) =>
+              onChange={(date) => {
                 setCheckOut(
                   date && !Array.isArray(date) ? date : null
-                )
-              }
+                );
+                setError("");
+              }}
               calendar={calendar}
               locale={locale}
               format="YYYY/MM/DD"
@@ -201,6 +215,16 @@ export function SearchBar() {
         </div>
       </div>
 
+      {/* نمایش خطا */}
+      {error && (
+        <p
+          role="alert"
+          className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600"
+        >
+          {error}
+        </p>
+      )}
+
       {/* پایین نوار جستجو */}
       <div className="mt-3 flex flex-col gap-3 border-t border-gray-200 pt-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2 px-2">
@@ -214,6 +238,9 @@ export function SearchBar() {
               setCalendarType((current) =>
                 current === "persian" ? "gregorian" : "persian"
               );
+              setCheckIn(null);
+              setCheckOut(null);
+              setError("");
             }}
             className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-semibold text-gray-900 transition hover:bg-gray-100"
           >
