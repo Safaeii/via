@@ -1,69 +1,254 @@
-# Via | ویا
+# ✈️ Via — Travel Discovery Platform
 
-وب‌سایت گردشگری فارسی با Next.js، React، TypeScript و Tailwind CSS. این نسخه یک پروژه‌ی در حال توسعه است؛ داده‌های مقصدها، هتل‌ها و تجربه‌ها فعلاً نمونه و محلی هستند.
+**Via** is a Persian travel discovery web application built with Next.js, React, TypeScript, and Tailwind CSS.
 
-## اجرا
+The platform helps users explore travel destinations, discover places, view weather information, explore maps, and prepare trip details through a modern and responsive interface.
 
-1. وابستگی‌ها را نصب کن:
+> This project is currently under development. Some sections, including hotel information, travel experiences, ratings, and reviews, still use sample data.
 
-   ```bash
-   npm install
-   ```
+---
 
-2. فایل محیطی بساز:
+## 📸 Screenshots
 
-   ```bash
-   cp .env.example .env.local
-   ```
+### Homepage
 
-3. کلید OpenTripMap را در `.env.local` قرار بده. این کلید فقط باید در سمت سرور استفاده شود.
+![Via Homepage](public/screenshots/home.png)
 
-4. سرور توسعه را اجرا کن:
+### Destinations
 
-   ```bash
-   npm run dev
-   ```
+![Via Destinations](public/screenshots/DestinationsSection.png)
 
-برای بررسی TypeScript:
+### Login Page
+
+![Via Login](public/screenshots/login.png)
+
+---
+
+## ✨ Features
+
+- Responsive and modern user interface
+- Persian language and RTL layout
+- Destination search using OpenTripMap API
+- Random destination suggestions
+- Destination detail pages
+- Destination images from Wikimedia Commons
+- Current weather information and five-day forecast
+- Interactive maps using Leaflet and OpenStreetMap
+- Sample traveler reviews for destination pages
+- Travel search form with input validation
+- Checkout page with trip summary
+- Responsive desktop and mobile navigation
+- Animated backgrounds using Vanta.js and Three.js
+- Reusable components and feature-based project structure
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js | React framework and application routing |
+| React | UI development |
+| TypeScript | Static typing |
+| Tailwind CSS | Styling and responsive design |
+| OpenTripMap API | Destination data |
+| Wikimedia Commons API | Destination images |
+| Open-Meteo API | Weather information |
+| Leaflet | Interactive maps |
+| OpenStreetMap | Map tiles |
+| Vanta.js | Animated backgrounds |
+| Three.js | 3D rendering |
+| Lucide React | Icons |
+| Git & GitHub | Version control |
+
+---
+
+## 🌍 External APIs
+
+### OpenTripMap
+Used to search for cities and retrieve destination information.
+
+Website: https://opentripmap.io/
+
+### Wikimedia Commons
+Used to retrieve images related to travel destinations.
+
+Website: https://commons.wikimedia.org/
+
+### Open-Meteo
+Used to retrieve current weather conditions and weather forecasts.
+
+Website: https://open-meteo.com/
+
+### OpenStreetMap
+Used as the map data and tile provider.
+
+Website: https://www.openstreetmap.org/
+
+---
+
+## 📂 Project Structure
+
+```text
+projectVia/
+│
+├── app/
+│   ├── api/
+│   │   └── places/
+│   ├── destinations/
+│   │   └── [id]/
+│   ├── checkout/
+│   ├── login/
+│   ├── signup/
+│   ├── about/
+│   ├── page.tsx
+│   ├── layout.tsx
+│   └── globals.css
+│
+├── features/
+│   ├── destinations/
+│   │   ├── components/
+│   │   ├── services/
+│   │   ├── types/
+│   │   └── data/
+│   │
+│   ├── places/
+│   │   ├── components/
+│   │   └── services/
+│   │
+│   ├── hotels/
+│   ├── experiences/
+│   ├── search/
+│   └── home/
+│
+├── components/
+│   ├── shared/
+│   │   └── layout/
+│   └── ui/
+│
+├── shared/
+│   └── utils/
+│
+├── public/
+│   ├── images/
+│   └── screenshots/
+│
+├── .env.example
+├── package.json
+└── README.md
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Safaeii/via.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd via
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a local environment file:
+
+```bash
+cp .env.example .env.local
+```
+
+Add your OpenTripMap API key:
+
+```env
+OPENTRIPMAP_API_KEY=your_api_key
+```
+
+**Important:** Keep API keys on the server side. Never commit `.env.local` or expose private API keys in client-side code.
+
+### 5. Start the development server
+
+```bash
+npm run dev
+```
+
+Open:
+
+```text
+http://localhost:3000
+```
+
+### 6. Run TypeScript checks
 
 ```bash
 npm run typecheck
 ```
 
-## ساختار پروژه
+---
 
-```text
-app/                         مسیرها و Route Handlerهای Next.js
-  api/places/                واسط سمت سرور برای OpenTripMap
-features/                    قابلیت‌های مستقل محصول
-  destinations/              مقصدها، فیلترها، داده و typeها
-  hotels/                    اقامتگاه‌ها، داده و typeها
-  experiences/               تجربه‌های سفر و typeها
-  search/                    فرم جست‌وجوی سفر
-  home/                      بخش‌های صفحه اصلی و آمار
-components/shared/           اجزای مشترک مثل Navbar و افکت‌های پس‌زمینه
-shared/utils/                توابع عمومی و مستقل از feature
-components/ui/               primitiveهای رابط کاربری قابل استفاده مجدد
-public/                      تصاویر و فایل‌های استاتیک
-```
+## 📌 Development Status
 
-## وضعیت فعلی
+| Feature | Status |
+|---|---|
+| Homepage | Implemented |
+| Destinations page | Implemented |
+| Destination search | Connected to OpenTripMap |
+| Random destination suggestions | Implemented |
+| Destination images | Connected to Wikimedia Commons |
+| Destination details | Implemented |
+| Weather information | Connected to Open-Meteo |
+| Interactive destination maps | Implemented |
+| Hotels section | Initial implementation |
+| Travel experiences section | Initial implementation |
+| Traveler reviews | Static sample data |
+| Login and signup | UI only |
+| Travel search form | Initial implementation |
+| Checkout page | Trip summary |
+| Payment integration | Not implemented |
+| Real authentication | Not implemented |
+| User data persistence | Not implemented |
 
-- صفحه اصلی، صفحه مقصدها و جزئیات مقصد و هتل پیاده‌سازی شده‌اند.
-- فیلتر مقصدها در مرورگر و روی داده‌های نمونه کار می‌کند.
-- فرم ورود و ثبت‌نام فعلاً نمایشی است و کاربر واقعی ایجاد یا احراز هویت نمی‌کند.
-- جست‌وجوی صفحه اصلی فعلاً نتیجه را به سرویس رزرو متصل نمی‌کند.
-- Route مربوط به OpenTripMap از مسیر `/api/places?name=Tehran` قابل فراخوانی است؛ هنوز به تجربه‌ی جست‌وجوی رابط کاربری متصل نشده است.
-- قیمت‌ها، امتیازها و تعداد اقامتگاه‌ها داده‌ی نمونه‌اند و نباید به‌عنوان اطلاعات زنده نمایش داده شوند.
+---
 
-## مسیر پیشنهادی توسعه
+## 🗺️ Future Improvements
 
-1. ابتدا داده‌های نمونه را بشناس و برای هر feature عملیات خواندن داده را در یک فایل service جدا کن.
-2. جست‌وجوی مقصد را به Route مربوط به OpenTripMap وصل کن؛ loading، خطا و حالت بدون نتیجه را مدیریت کن.
-3. پاسخ API را با typeهای مشخص مدل کن و داده‌ی خام API را مستقیم در UI پخش نکن.
-4. بعد از کامل شدن جریان مقصدها، احراز هویت واقعی را با یک ارائه‌دهنده مشخص پیاده‌سازی کن.
-5. در پایان تست واحد برای فیلترها و تست جریان اصلی کاربر اضافه کن.
+- Improve destination search and API error handling
+- Connect hotel listings to a real data provider
+- Implement real user authentication
+- Add user-generated reviews and ratings
+- Complete the booking workflow
+- Integrate a payment gateway
+- Add unit and end-to-end tests
+- Improve SEO and application performance
 
-## تصاویر
+---
 
-تصاویر نمونه در `public/images` و اسکرین‌شات‌ها در `public/screenshots` قرار دارند.
+## 👩‍💻 Developer
+
+**Elahe Safaeii**
+
+Frontend Developer
+
+- GitHub: [@Safaeii](https://github.com/Safaeii)
+
+---
+
+## 📄 License
+
+This project is currently under development for learning, experimentation, and building a travel discovery platform.
